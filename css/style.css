@@ -383,3 +383,10 @@ footer{padding:36px 0;text-align:center;color:var(--dim);font-size:13px;border-t
 
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease);}
 .reveal.in{opacity:1;transform:translateY(0);}
+
+
+/* Project preview images */
+.project-preview{margin:-28px -28px 22px;overflow:hidden;aspect-ratio:16/9;background:rgba(255,255,255,.035);border-bottom:1px solid var(--border);}
+.project-preview img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .55s var(--ease),filter .35s;}
+.card:hover .project-preview img{transform:scale(1.045);filter:saturate(1.08);}
+.project-preview img:not([src]),.project-preview img[src=""]{visibility:hidden;}
