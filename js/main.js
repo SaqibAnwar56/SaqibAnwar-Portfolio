@@ -2,7 +2,11 @@
 const obs = new IntersectionObserver((entries) => {
   entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
 }, { threshold: 0.12 });
-document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+if ('IntersectionObserver' in window) {
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+} else {
+  document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+}
 
 // Scroll progress bar — fills as the user scrolls down the page
 const scrollProgress = document.getElementById('scrollProgress');
@@ -109,7 +113,7 @@ if (brandLink) {
 // Subtle tilt effect on project/skill/achievement cards
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (!reduceMotion) {
-  document.querySelectorAll('.card, .skill-card, .cert-card').forEach(card => {
+  document.querySelectorAll('.card, .skill-panel, .cert-card').forEach(card => {
     card.addEventListener('mousemove', (e) => {
       const r = card.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - 0.5;
@@ -130,15 +134,18 @@ window.addEventListener('scroll', () => {
 const navToggle = document.getElementById('navToggle');
 const mobileMenu = document.getElementById('mobileMenu');
 if (navToggle && mobileMenu) {
+  mobileMenu.inert = true;
   navToggle.addEventListener('click', () => {
     const isOpen = navToggle.classList.toggle('open');
     mobileMenu.classList.toggle('open', isOpen);
+    mobileMenu.inert = !isOpen;
     navToggle.setAttribute('aria-expanded', isOpen);
   });
   mobileMenu.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => {
       navToggle.classList.remove('open');
       mobileMenu.classList.remove('open');
+      mobileMenu.inert = true;
       navToggle.setAttribute('aria-expanded', 'false');
     });
   });
